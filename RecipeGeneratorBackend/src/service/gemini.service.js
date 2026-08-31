@@ -44,40 +44,61 @@ Example:
 }
 
 export const generateRecipeFromIngredients = async (ingredients) => {
-    let prompt = `
-    Create a simple recipe using only these ingredients:
+    const prompt = `
+You are a recipe generation assistant.
 
-    ${ingredients.join(", ")}
+Create one realistic, practical, and edible recipe based on the available ingredients.
 
-    Return only JSON.
+Available ingredients:
+${ingredients.join(", ")}
 
-    Requirements:
-    - Title: short (3-6 words)
-    - Description: simple, maximum 2 sentences
-    - Ingredients: only required items with name and quantity
-    - Steps: easy instructions, maximum 6 steps
-    - Use simple cooking language
+Follow these rules carefully:
 
-    JSON format:
+1. Use the available ingredients as the main ingredients.
+2. You may add a small number of common basic ingredients such as salt, oil, water, spices, onion, garlic, or herbs when necessary to make the recipe practical.
+3. Do NOT create a recipe by simply mixing ingredients together. The result should be a meaningful dish or snack.
+4. Never recommend eating unsafe raw ingredients such as raw flour.
+5. Do not invent unusual ingredients that are unlikely to be available.
+6. If the available ingredients are limited, create the simplest useful recipe possible.
+7. Give realistic quantities for every ingredient.
+8. Give clear and practical cooking steps.
+9. Preparation time and cooking time must be realistic and given in minutes.
+10. Difficulty must be one of: "Easy", "Medium", or "Hard".
+11. Calories should be a reasonable approximate value for one serving.
+12. Keep the recipe suitable for a normal home kitchen.
+13. Return ONLY valid JSON. Do not include markdown, explanations, or text outside the JSON.
 
-    {
-        "recipeTitle":"",
-        "recipeDescription":"",
-        "ingredients":[
-            {
-                "name":"",
-                "quantity":""
-            }
-        ],
-        "steps":[
-            ""
-        ],
-        "preparationTime":0,
-        "cookingTime":0,
-        "difficulty":"Easy",
-        "calories":0
-    }
-    `
+Requirements:
+
+- recipeTitle: short and meaningful, 3-6 words
+- recipeDescription: maximum 2 sentences
+- ingredients: required ingredients with name and quantity
+- steps: clear instructions, maximum 6 steps
+- preparationTime: number in minutes
+- cookingTime: number in minutes
+- difficulty: Easy, Medium, or Hard
+- calories: approximate calories per serving
+
+Return exactly this JSON structure:
+
+{
+    "recipeTitle": "",
+    "recipeDescription": "",
+    "ingredients": [
+        {
+            "name": "",
+            "quantity": ""
+        }
+    ],
+    "steps": [
+        ""
+    ],
+    "preparationTime": 0,
+    "cookingTime": 0,
+    "difficulty": "Easy",
+    "calories": 0
+}
+`;
 
     let response = await ai.models.generateContent({
         model: "gemini-2.5-flash",
