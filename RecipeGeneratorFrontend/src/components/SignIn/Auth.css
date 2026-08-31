@@ -1,0 +1,23 @@
+.auth-card {
+    margin-top: 1rem;
+}
+
+.auth-title {
+    margin-bottom: 0.3rem;
+}
+
+.auth-subtitle {
+    margin-bottom: 2rem;
+}
+
+.auth-switch {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    margin: 1.5rem 0 0;
+}
+
+.auth-switch a {
+    color: var(--color-primary);
+    font-weight: 600;
+}

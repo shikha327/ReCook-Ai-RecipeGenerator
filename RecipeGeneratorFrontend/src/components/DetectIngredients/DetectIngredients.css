@@ -1,0 +1,131 @@
+.upload-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 3rem 1.5rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.upload-zone:hover {
+    border-color: var(--color-accent);
+    background: var(--color-accent-tint);
+}
+
+.upload-zone-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.upload-zone-text {
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+}
+
+.upload-zone-subtext {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+}
+
+.upload-zone-input {
+    display: none;
+}
+
+.upload-zone-button {
+    pointer-events: none;
+}
+
+.upload-zone-hint {
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    margin: 1rem 0 0;
+}
+
+.image-preview-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.image-preview {
+    width: 100%;
+    max-width: 420px;
+    max-height: 320px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1.5rem;
+}
+
+.image-preview-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.detect-alert {
+    margin-top: 1.5rem;
+}
+
+.ingredients-review {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.ingredients-review-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.25rem;
+}
+
+.ingredients-review-hint {
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    margin-bottom: 1.25rem;
+}
+
+.ingredient-edit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+}
+
+.ingredient-edit-row {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.ingredient-remove-btn {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--color-border);
+    background: transparent;
+    color: var(--color-danger);
+    font-size: 0.9rem;
+}
+
+.ingredient-remove-btn:hover {
+    background: var(--color-danger-tint);
+    border-color: var(--color-danger);
+}
+
+.ingredient-add-row {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+}
+
+.generate-btn {
+    max-width: 320px;
+    margin: 0 auto;
+}
